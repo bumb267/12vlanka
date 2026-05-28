@@ -1,0 +1,613 @@
+```html
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLAN ATTACKS | CYBER SECURITY</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020617;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ANIMATED BACKGROUND */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#00ffff22,transparent 30%),
+    radial-gradient(circle at bottom right,#ff00ff22,transparent 30%),
+    #020617;
+    z-index:-2;
+}
+
+.grid-bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:moveGrid 20s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveGrid{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(40px);
+    }
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:6rem;
+    color:#00ffff;
+    text-shadow:
+    0 0 10px cyan,
+    0 0 30px cyan,
+    0 0 60px cyan;
+    animation:flicker 2s infinite alternate;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:900px;
+    font-size:1.4rem;
+    line-height:1.8;
+    color:#d1d5db;
+}
+
+@keyframes flicker{
+    0%{opacity:1;}
+    100%{opacity:0.85;}
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:#000000cc;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #00ffff33;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+nav a{
+    color:#7FDBFF;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:white;
+    text-shadow:0 0 20px cyan;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 10%;
+}
+
+section h2{
+    font-size:3rem;
+    margin-bottom:50px;
+    color:#00ffff;
+    text-shadow:0 0 15px cyan;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#0f172a;
+    border:1px solid #00ffff22;
+    border-radius:25px;
+    padding:30px;
+    position:relative;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.02);
+    box-shadow:
+    0 0 20px cyan,
+    0 0 40px #00ffff44;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:linear-gradient(
+    45deg,
+    transparent,
+    rgba(0,255,255,0.06),
+    transparent
+    );
+    top:-50%;
+    left:-50%;
+    transform:rotate(25deg);
+}
+
+.card h3{
+    color:#58a6ff;
+    margin-bottom:20px;
+    font-size:1.7rem;
+}
+
+.card p{
+    line-height:1.9;
+    color:#d1d5db;
+}
+
+/* TERMINAL */
+
+.terminal{
+    background:black;
+    border:1px solid #00ff99;
+    border-radius:15px;
+    padding:20px;
+    margin-top:25px;
+    font-family:monospace;
+    color:#00ff99;
+    overflow:auto;
+    box-shadow:0 0 15px #00ff9944;
+}
+
+/* ALERT */
+
+.alert{
+    color:#ff4d4d;
+    font-weight:bold;
+}
+
+.safe{
+    color:#00ff99;
+    font-weight:bold;
+}
+
+/* TIMELINE */
+
+.timeline{
+    border-left:3px solid cyan;
+    padding-left:30px;
+}
+
+.timeline-item{
+    margin-bottom:40px;
+    position:relative;
+}
+
+.timeline-item::before{
+    content:'';
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:cyan;
+    border-radius:50%;
+    left:-40px;
+    top:5px;
+    box-shadow:0 0 20px cyan;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:50px;
+    background:#000814;
+    margin-top:60px;
+    color:#9ca3af;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    section h2{
+        font-size:2rem;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="grid-bg"></div>
+
+<div class="hero">
+
+    <h1>VLAN ATTACKS</h1>
+
+    <p>
+        Modern CyberSecurity bemutató a switch hálózatok
+        VLAN sebezhetőségeiről, támadásairól és védekezési
+        technikáiról. Cisco alapú példák, támadási modellek
+        és hálózati biztonsági gyakorlatok.
+    </p>
+
+</div>
+
+<nav>
+    <a href="#vlan">VLAN</a>
+    <a href="#hopping">VLAN Hopping</a>
+    <a href="#double">Double Tagging</a>
+    <a href="#mac">MAC Flooding</a>
+    <a href="#dhcp">DHCP Attack</a>
+    <a href="#defense">Védelem</a>
+</nav>
+
+<section id="vlan">
+
+    <h2>🔵 VLAN ALAPOK</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>Mi az a VLAN?</h3>
+
+            <p>
+                A VLAN egy logikai hálózati szegmentáció,
+                amely lehetővé teszi egy switch több virtuális
+                hálózatra bontását.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Miért használják?</h3>
+
+            <p>
+                Broadcast csökkentés, teljesítmény növelés,
+                biztonsági elkülönítés és menedzsment.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Fő veszély</h3>
+
+            <p>
+                Rosszul konfigurált trunk portok vagy
+                native VLAN beállítások kritikus
+                támadási felületet jelentenek.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="hopping">
+
+    <h2>🔴 VLAN HOPPING</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>DTP Exploit</h3>
+
+            <p>
+                A támadó switchként viselkedik és
+                Dynamic Trunking Protocol segítségével
+                trunk kapcsolatot alakít ki.
+            </p>
+
+            <div class="terminal">
+switchport mode dynamic auto
+switchport mode dynamic desirable
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Következmény</h3>
+
+            <p class="alert">
+                Hozzáférés több VLAN adatforgalmához.
+            </p>
+
+            <p>
+                Lehetővé válik adatlopás,
+                sniffing vagy pivot attack.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Tipikus Hiba</h3>
+
+            <p>
+                Default Cisco konfigurációk,
+                automatikus trunk negotiation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="double">
+
+    <h2>🟠 DOUBLE TAGGING</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>Kettős VLAN Tag</h3>
+
+            <p>
+                A támadó két 802.1Q taget rak a csomagra.
+                Az első switch eltávolítja az outer taget,
+                így a második tag alapján a csomag
+                más VLAN-ba kerül.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Native VLAN</h3>
+
+            <p class="alert">
+                A native VLAN kritikus gyengeség.
+            </p>
+
+            <p>
+                Az untagged frame-ek miatt a switch
+                hibásan kezelheti a csomagokat.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Eredmény</h3>
+
+            <p>
+                VLAN izoláció megkerülése,
+                adatforgalom lehallgatás,
+                lateral movement.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="mac">
+
+    <h2>🟣 MAC FLOODING</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>CAM Table Overflow</h3>
+
+            <p>
+                Több ezer hamis MAC cím küldése
+                a switch felé.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Fallback Broadcast</h3>
+
+            <p class="alert">
+                A switch hubként kezd működni.
+            </p>
+
+            <p>
+                A teljes hálózati forgalom
+                lehallgathatóvá válik.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Toolok</h3>
+
+            <div class="terminal">
+macof
+yersinia
+ettercap
+dsniff
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="dhcp">
+
+    <h2>🟡 DHCP SPOOFING</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>Rogue DHCP</h3>
+
+            <p>
+                A támadó hamis DHCP szervert indít,
+                amely rossz gateway vagy DNS adatokat ad.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Man in the Middle</h3>
+
+            <p class="alert">
+                Forgalom eltérítése a támadó felé.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Hatás</h3>
+
+            <p>
+                DNS hijacking,
+                phishing,
+                SSL stripping,
+                session lopás.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="defense">
+
+    <h2>🛡 VÉDEKEZÉS</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>Port Security</h3>
+
+            <p class="safe">
+                MAC limitálás switch portokon.
+            </p>
+
+            <div class="terminal">
+switchport port-security
+switchport port-security maximum 2
+            </div>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>DTP Tiltás</h3>
+
+            <p class="safe">
+                Access portok fix konfigurálása.
+            </p>
+
+            <div class="terminal">
+switchport mode access
+switchport nonegotiate
+            </div>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>DHCP Snooping</h3>
+
+            <p class="safe">
+                Hamis DHCP szerverek blokkolása.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>802.1X</h3>
+
+            <p class="safe">
+                Port alapú hitelesítés.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>ACL Szabályok</h3>
+
+            <p class="safe">
+                VLAN forgalom szűrése L3 switchen.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h2>CYBER NETWORK SECURITY</h2>
+
+    <p>
+        VLAN Security Demonstration • GitHub Pages Ready • 2026
+    </p>
+
+</footer>
+
+</body>
+</html>
+```
